@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2026 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+
+<!-- Android Auto style notification card: compact, newest notification only. -->
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/CardViewStyle"
+    android:id="@+id/notification_card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardBackgroundColor="?oemColorSurfaceContainerHigh"
+    android:focusable="true"
+    android:foreground="?android:attr/selectableItemBackground">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/notification_card_padding"
+        android:paddingEnd="@dimen/notification_card_padding"
+        android:paddingTop="@dimen/notification_card_padding"
+        android:paddingBottom="@dimen/notification_card_padding">
+
+        <ImageView
+            android:id="@+id/notification_icon"
+            android:layout_width="@dimen/notification_card_icon_size"
+            android:layout_height="@dimen/notification_card_icon_size"
+            android:scaleType="centerCrop"
+            android:importantForAccessibility="no"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <TextView
+            android:id="@+id/notification_header"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/notification_card_gap"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:textAppearance="?android:attr/textAppearanceSmall"
+            android:textColor="?android:attr/textColorSecondary"
+            app:layout_constraintStart_toEndOf="@+id/notification_icon"
+            app:layout_constraintEnd_toStartOf="@+id/notification_time"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <!-- Always shown in full; the app name before it is shortened instead -->
+        <TextView
+            android:id="@+id/notification_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:singleLine="true"
+            android:textAppearance="?android:attr/textAppearanceSmall"
+            android:textColor="?android:attr/textColorSecondary"
+            app:layout_constraintEnd_toStartOf="@+id/notification_read_aloud"
+            app:layout_constraintBaseline_toBaselineOf="@+id/notification_header"/>
+
+        <TextView
+            android:id="@+id/notification_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/notification_card_gap"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:textAppearance="?android:attr/textAppearanceMedium"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@+id/notification_icon"
+            app:layout_constraintEnd_toStartOf="@+id/notification_read_aloud"
+            app:layout_constraintTop_toBottomOf="@+id/notification_header"/>
+
+        <TextView
+            android:id="@+id/notification_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/notification_card_gap"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:textAppearance="?android:attr/textAppearanceSmall"
+            app:layout_constraintStart_toEndOf="@+id/notification_icon"
+            app:layout_constraintEnd_toStartOf="@+id/notification_read_aloud"
+            app:layout_constraintTop_toBottomOf="@+id/notification_title"/>
+
+        <ImageButton
+            android:id="@+id/notification_read_aloud"
+            android:layout_width="@dimen/notification_card_button_size"
+            android:layout_height="@dimen/notification_card_button_size"
+            android:layout_marginStart="@dimen/notification_card_gap"
+            android:background="@drawable/button_ripple"
+            android:contentDescription="@string/notification_card_read_aloud"
+            android:scaleType="center"
+            android:src="@drawable/ic_notification_read_aloud"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.cardview.widget.CardView>

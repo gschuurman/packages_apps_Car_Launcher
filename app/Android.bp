@@ -45,6 +45,7 @@ android_library {
         "androidx-constraintlayout_constraintlayout",
         "androidx.lifecycle_lifecycle-extensions",
         "car-media-common-no-overlayable",
+        "car-assist-client-lib",
         "car-qc-lib",
         "car-ui-lib-no-overlayable",
         "car-telephony-common-no-overlayable",

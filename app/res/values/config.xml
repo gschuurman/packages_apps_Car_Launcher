@@ -18,8 +18,13 @@
 <resources>
     <!-- A list of package names that provide the cards to display on the home screen -->
     <string-array name="config_homeCardModuleClasses_vertical" translatable="false">
+        <item>com.android.car.carlauncher.homescreen.notification.NotificationCardModule</item>
         <item>com.android.car.carlauncher.homescreen.audio.AudioCardModule</item>
     </string-array>
+
+    <!-- Notification card read-aloud: without an assistant that can read notifications, the
+         card reads them with text-to-speech (car-assist-client-lib FallbackAssistant). -->
+    <bool name="config_enableFallbackAssistant">true</bool>
 
     <!-- A list of package names that provide the cards to display on the home screen -->
     <string-array name="config_homeCardModuleClasses_horizontal" translatable="false">

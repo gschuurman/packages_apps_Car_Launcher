@@ -77,6 +77,8 @@
     <uses-permission android:name="android.car.permission.CAR_MONITOR_CLUSTER_NAVIGATION_STATE"/>
     <!-- Permission to read notifications -->
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATIONS"/>
+    <!-- Notification card: registers its notification listener directly -->
+    <uses-permission android:name="android.permission.STATUS_BAR_SERVICE"/>
     <!-- Permission to bind to an AppWidget service. -->
     <uses-permission android:name="android.permission.BIND_APPWIDGET"/>
 
