@@ -37,7 +37,6 @@ import android.car.app.RemoteCarTaskView;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
-import android.os.Build;
 import android.util.Log;
 
 import androidx.core.util.Consumer;
@@ -56,7 +55,10 @@ import com.google.common.annotations.VisibleForTesting;
 public final class CarLauncherViewModel extends ViewModel implements DefaultLifecycleObserver {
     private static final String TAG = CarLauncher.TAG;
     private static final boolean DEBUG = CarLauncher.DEBUG;
-    private static final boolean sAutoRestartOnCrash = Build.IS_USER;
+    // AOSP only auto-restarts the maps task on user builds; userdebug paints the card red and
+    // leaves it empty. This head unit runs userdebug in the car, and the maps process also goes
+    // away for ordinary reasons (Play update, LMK, crash), so always restart it.
+    private static final boolean sAutoRestartOnCrash = true;
 
     private final CarActivityManager mCarActivityManager;
     private final Car mCar;
